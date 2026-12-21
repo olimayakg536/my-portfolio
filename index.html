@@ -129,6 +129,8 @@ nav a[href="#skills"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A
 nav a[href="#education"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M2%209l10-5%2010%205-10%205zM6%2011v5c3%203%209%203%2012%200v-5M22%209v6%22/%3E%3C/svg%3E")}
 nav a[href="#certifications"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%226%22/%3E%3Cpath%20d%3D%22M8.5%2014L7%2022l5-3%205%203-1.5-8%22/%3E%3C/svg%3E")}
 nav a[href="#contact"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%205h18v14H3zM3%206l9%207%209-7%22/%3E%3C/svg%3E")}
+/* project images */
+.pcard .pimg{max-width:100%;aspect-ratio:16/10;object-fit:cover;padding:0;margin:12px 0 18px}
 </style>
 </head>
 <body>
@@ -159,9 +161,9 @@ nav a[href="#contact"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3
 <section class="proj" id="projects"><div class="wrap">
 <h2 class="rv">Projects</h2>
 <div class="pgrid">
-<article class="pcard rv"><p class="when">January 2026</p><h3>Leaf disease detection</h3><ul class="chips"><li>Python</li><li>OpenCV</li><li>TensorFlow</li><li>Keras</li><li>CNN</li></ul><p>A CNN-based system that classifies leaf images as healthy or diseased. Real-time detection supports early diagnosis in precision agriculture.</p></article>
-<article class="pcard rv"><p class="when">May 2025</p><h3>Face mask detection</h3><ul class="chips"><li>Python</li><li>OpenCV</li><li>TensorFlow</li><li>Keras</li></ul><p>Finds mask and no-mask faces in live webcam video using face detection and image classification. Models were trained and evaluated for reliable monitoring.</p></article>
-<article class="pcard rv"><p class="when">December 2024</p><h3>Smart food freshness label</h3><ul class="chips"><li>Arduino / PIC</li><li>MQ gas sensors</li><li>Temperature and humidity sensors</li></ul><p>Combines gas, temperature and humidity readings to judge food quality, and gives a visual alert when spoilage is detected.</p></article>
+<article class="pcard rv"><p class="when">January 2026</p><img class="thumb pimg" src="images/leaf_disease.jpg" alt="Leaf disease detection dashboard" loading="lazy" tabindex="0" role="button"><h3>Leaf disease detection</h3><ul class="chips"><li>Python</li><li>OpenCV</li><li>TensorFlow</li><li>Keras</li><li>CNN</li></ul><p>A CNN-based system that classifies leaf images as healthy or diseased. Real-time detection supports early diagnosis in precision agriculture.</p></article>
+<article class="pcard rv"><p class="when">May 2025</p><img class="thumb pimg" src="images/facemask.png" alt="Face mask detection on a live camera feed" loading="lazy" tabindex="0" role="button"><h3>Face mask detection</h3><ul class="chips"><li>Python</li><li>OpenCV</li><li>TensorFlow</li><li>Keras</li></ul><p>Finds mask and no-mask faces in live webcam video using face detection and image classification. Models were trained and evaluated for reliable monitoring.</p></article>
+<article class="pcard rv"><p class="when">December 2024</p><img class="thumb pimg" src="images/food_label.png" alt="Food freshness sensor setup" loading="lazy" tabindex="0" role="button"><h3>Smart food freshness label</h3><ul class="chips"><li>Arduino / PIC</li><li>MQ gas sensors</li><li>Temperature and humidity sensors</li></ul><p>Combines gas, temperature and humidity readings to judge food quality, and gives a visual alert when spoilage is detected.</p></article>
 </div>
 </div></section>
 
