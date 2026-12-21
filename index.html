@@ -98,6 +98,37 @@ nav{justify-content:center}
 #live{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 body{background:transparent}
 :root{--panel:rgba(13,26,48,.74)}
+/* section headings */
+section h2:not(.block h2){display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;margin-bottom:56px;font-size:clamp(2.3rem,5vw,3.6rem);color:transparent;text-shadow:none;background:linear-gradient(100deg,#f4efe4 20%,#d8b26a 40%,#fff4d6 50%,#7fd4d9 65%,#f4efe4 80%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text}
+section h2:not(.block h2):before{content:"";width:68px;height:68px;border:1px solid var(--gold);border-radius:50%;background:var(--icon) center/32px no-repeat,rgba(13,26,48,.9);box-shadow:0 0 0 7px rgba(216,178,106,.1),0 0 30px rgba(216,178,106,.35)}
+section h2:not(.block h2):after{content:"";display:block;flex:none;width:220px;height:9px;background:radial-gradient(circle,#d8b26a 0 4px,transparent 4.5px) center/9px 9px no-repeat,linear-gradient(90deg,transparent,#d8b26a,#7fd4d9,transparent) center/100% 1px no-repeat;transition:width 1s .4s}
+.js h2.rv:not(.in):after{width:0}
+@media(prefers-reduced-motion:no-preference){section h2:not(.block h2){animation:shine 6s linear infinite}@keyframes shine{to{background-position:-250% 0}}}
+#achievement h2{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M8%204h8v5a4%204%200%200%201-8%200zM8%206H4c0%204%202%205%204%205M16%206h4c0%204-2%205-4%205M12%2013v4M8%2020h8%22/%3E%3C/svg%3E")}
+#projects h2{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M8%207l-5%205%205%205M16%207l5%205-5%205M14%204l-4%2016%22/%3E%3C/svg%3E")}
+#internships h2{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%208h18v12H3zM9%208V4h6v4M3%2013h18%22/%3E%3C/svg%3E")}
+#patents h2{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M9%2018h6M10%2021h4M12%203a6%206%200%200%200-3%2011v2h6v-2a6%206%200%200%200-3-11z%22/%3E%3C/svg%3E")}
+#publication h2{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%205c4-1%207%200%209%202%202-2%205-3%209-2v14c-4-1-7%200-9%202-2-2-5-3-9-2zM12%207v14%22/%3E%3C/svg%3E")}
+#skills h2{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M7%207h10v10H7zM10%203v4M14%203v4M10%2017v4M14%2017v4M3%2010h4M3%2014h4M17%2010h4M17%2014h4%22/%3E%3C/svg%3E")}
+#education h2{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M2%209l10-5%2010%205-10%205zM6%2011v5c3%203%209%203%2012%200v-5M22%209v6%22/%3E%3C/svg%3E")}
+#certifications h2{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%226%22/%3E%3Cpath%20d%3D%22M8.5%2014L7%2022l5-3%205%203-1.5-8%22/%3E%3C/svg%3E")}
+#contact h2{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%205h18v14H3zM3%206l9%207%209-7%22/%3E%3C/svg%3E")}
+/* top menu */
+nav{justify-content:center;gap:10px;padding:14px 16px;background:linear-gradient(180deg,#0b1730,rgba(9,18,34,.94));border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,#d8b26a,#7fd4d9,transparent) 1;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+nav a{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--line);border-radius:40px;background:rgba(216,178,106,.06);color:var(--ivory);font:600 16px/1.4 Newsreader,Georgia,serif;letter-spacing:.02em;transition:translate .25s,box-shadow .25s,background .25s,color .25s}
+nav a:before{content:"";width:17px;height:17px;background:var(--gold);-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+nav a:hover,nav a.now{color:var(--ink);background:linear-gradient(120deg,#d8b26a,#fff0c4,#d8b26a);border-color:#fff0c4;box-shadow:0 0 22px rgba(216,178,106,.55);translate:0 -2px}
+nav a:hover:before,nav a.now:before{background:var(--ink)}
+@media(max-width:1000px){nav{gap:7px;padding:12px 10px}nav a{font-size:14px;padding:5px 11px;gap:6px}nav a:before{width:14px;height:14px}}
+nav a[href="#achievement"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M8%204h8v5a4%204%200%200%201-8%200zM8%206H4c0%204%202%205%204%205M16%206h4c0%204-2%205-4%205M12%2013v4M8%2020h8%22/%3E%3C/svg%3E")}
+nav a[href="#projects"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M8%207l-5%205%205%205M16%207l5%205-5%205M14%204l-4%2016%22/%3E%3C/svg%3E")}
+nav a[href="#internships"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%208h18v12H3zM9%208V4h6v4M3%2013h18%22/%3E%3C/svg%3E")}
+nav a[href="#patents"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M9%2018h6M10%2021h4M12%203a6%206%200%200%200-3%2011v2h6v-2a6%206%200%200%200-3-11z%22/%3E%3C/svg%3E")}
+nav a[href="#publication"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%205c4-1%207%200%209%202%202-2%205-3%209-2v14c-4-1-7%200-9%202-2-2-5-3-9-2zM12%207v14%22/%3E%3C/svg%3E")}
+nav a[href="#skills"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M7%207h10v10H7zM10%203v4M14%203v4M10%2017v4M14%2017v4M3%2010h4M3%2014h4M17%2010h4M17%2014h4%22/%3E%3C/svg%3E")}
+nav a[href="#education"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M2%209l10-5%2010%205-10%205zM6%2011v5c3%203%209%203%2012%200v-5M22%209v6%22/%3E%3C/svg%3E")}
+nav a[href="#certifications"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%226%22/%3E%3Cpath%20d%3D%22M8.5%2014L7%2022l5-3%205%203-1.5-8%22/%3E%3C/svg%3E")}
+nav a[href="#contact"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8b26a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%205h18v14H3zM3%206l9%207%209-7%22/%3E%3C/svg%3E")}
 </style>
 </head>
 <body>
@@ -113,6 +144,7 @@ body{background:transparent}
 </div></header>
 <main>
 <section class="ach" id="achievement"><div class="wrap">
+<h2 class="rv">Achievement</h2>
 <div class="block rv">
 <div class="txt">
 <div class="big"><small>Top</small><b id="cnt">10</b></div>
@@ -229,5 +261,12 @@ if(!calm)requestAnimationFrame(draw)}
 size();addEventListener('resize',()=>{size();if(calm)draw(0)});
 addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
 requestAnimationFrame(draw)})();
+</script>
+<script>
+(function(){const links=[...document.querySelectorAll('nav a')];
+function mark(){let cur;links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<innerHeight*.4)cur=a});
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=links[links.length-1];
+links.forEach(a=>a.classList.toggle('now',a===cur))}
+addEventListener('scroll',mark,{passive:true});mark()})();
 </script>
 </body></html>
