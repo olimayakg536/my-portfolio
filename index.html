@@ -2,97 +2,338 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Olimaya K.G | Portfolio</title>
-<meta name="description" content="Olimaya K.G, Electronics and Communication Engineering student in Coimbatore.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Personal portfolio of Olimaya K.G, an electronics and communication engineering student from Coimbatore. Shows a Capgemini BrandQuest 2026 top 10 result, projects, internships, patents, a paper, skills and certificates. Navy, teal and gold design with a custom cursor and scroll animations. Similar to a student resume website.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#1f3a5f;--teal:#1f7a85;--light:#7fd4d9;--paper:#fff;--ink:#1a2433;--muted:#5a6678;--line:#d8e0e8}
+:root{--navy:#0f2747;--navy2:#173764;--teal:#1f8a95;--aqua:#7fd4d9;--gold:#e0ad3a;--bg:#f4f7fa;--fg:#14202f;--mut:#58667a;--card:#fff;--line:#d5dee8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1830;--fg:#e8eef6;--mut:#9fb0c5;--card:#12284a;--line:#24406a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1830;--fg:#e8eef6;--mut:#9fb0c5;--card:#12284a;--line:#24406a;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--navy);overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1}
 a{color:var(--teal)}
-a:focus-visible{outline:3px solid var(--light);outline-offset:3px}
-.wrap{max-width:960px;margin:auto;padding:0 20px}
-header{background:var(--navy);color:#fff}
-header a{color:#fff}
-nav.wrap{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:20px;font-size:15px}
-nav a{text-decoration:none}
-nav a:hover{text-decoration:underline}
-.hero{display:grid;grid-template-columns:1fr 220px;gap:40px;align-items:center;padding-top:56px;padding-bottom:40px}
-h1{font-size:clamp(2.8rem,9vw,5.4rem);letter-spacing:-.02em}
-.role{color:var(--light);font-size:1.25rem;margin:8px 0 16px}
-.intro{max-width:52ch}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1060px;margin:auto;padding:0 22px}
+section{padding:96px 0;position:relative}
+h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:36px;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:15px}
+#dot,#ring{position:fixed;left:0;top:0;pointer-events:none;z-index:99;border-radius:50%;display:none}
+.cur #dot,.cur #ring{display:block}
+.cur,.cur a,.cur button{cursor:none}
+#dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--gold);box-shadow:0 0 0 1px rgba(15,39,71,.5)}
+#ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:2px solid var(--teal);box-shadow:0 0 0 1px rgba(255,255,255,.4);transition:width .25s,height .25s,margin .25s,background .25s}
+#ring.big{width:66px;height:66px;margin:-33px 0 0 -33px;background:rgba(224,173,58,.2)}
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:var(--bgimg) 50% 22%/cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(95deg,rgba(15,39,71,.93) 0%,rgba(15,39,71,.74) 34%,rgba(15,39,71,.1) 72%,rgba(15,39,71,.22))}
+.hero>*:not(.bg){position:relative;z-index:2}
+nav{display:flex;flex-wrap:wrap;gap:8px 26px;padding-top:22px;padding-bottom:22px;font-size:15px}
+nav a{color:#fff;text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--gold)}
+.hero-in{display:grid;grid-template-columns:1fr 250px;gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
+h1{font-size:clamp(3.2rem,11vw,7rem);letter-spacing:-.03em;font-weight:800}
+h1 span{color:var(--gold)}
+.role{font-size:1.3rem;color:var(--aqua);margin:10px 0 18px}
+.intro{max-width:50ch;color:#dbe6f3}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.actions a{border:1px solid var(--light);border-radius:6px;padding:9px 18px;text-decoration:none}
-.actions a:first-child{background:var(--light);color:var(--navy);font-weight:600}
-.hero img{width:100%;border:6px solid #fff;border-radius:4px;display:block}
-.signal{display:block;width:100%;height:56px}
-section{padding-top:64px}
-h2{font-size:2rem;color:var(--navy);padding-bottom:12px;border-bottom:3px solid var(--navy)}
-.row{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
-.when{color:var(--teal);font-weight:600;font-size:15px}
-h3{font-size:1.25rem;margin-bottom:4px}
-.sub{color:var(--muted);font-size:15px;margin-bottom:6px}
-.row p:last-child{max-width:65ch}
-.award{margin-top:64px;border-left:8px solid var(--teal);background:#eef6f7;padding:28px}
-.award h2{border:0;padding:0;margin-bottom:8px}
-footer{background:var(--navy);color:#fff;margin-top:72px;padding:48px 0}
-footer h2{color:#fff;border:0}
-footer a{color:var(--light);overflow-wrap:anywhere}
-@media(max-width:640px){
-.hero{grid-template-columns:1fr;padding-top:32px}
-.hero img{width:160px;order:-1}
-.row{grid-template-columns:1fr;gap:4px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.btn{display:inline-block;border:1.5px solid var(--aqua);color:#fff;border-radius:6px;padding:10px 20px;text-decoration:none;font-weight:600}
+.btn.main{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.portrait{width:100%;aspect-ratio:7/8;object-fit:cover;border:5px solid #fff;border-radius:6px 90px 6px 6px;box-shadow:14px 14px 0 var(--teal)}
+.wave{display:block;width:100%;height:60px}
+.wave path{stroke-dasharray:2400;stroke-dashoffset:0}
+/* achievement */
+.ach{background:var(--navy);padding-top:0;overflow:hidden}
+.block{display:grid;grid-template-columns:1.2fr 1fr;background:linear-gradient(135deg,#f2c25b,var(--gold) 55%,#c98f1c);color:var(--navy);border-radius:4px;overflow:hidden;box-shadow:0 0 0 6px var(--navy),0 0 0 9px var(--gold)}
+.block .txt{padding:clamp(28px,5vw,64px)}
+.block h2{margin:0 0 16px;font-size:clamp(1.6rem,3.4vw,2.4rem)}
+.big{display:flex;align-items:flex-end;gap:14px;line-height:.8}
+.big small{font:800 clamp(1.8rem,4vw,3rem)/1 'Bricolage Grotesque'}
+.big b{font:800 clamp(7rem,20vw,13rem)/.8 'Bricolage Grotesque';letter-spacing:-.06em;color:var(--navy)}
+.block p{max-width:44ch;font-weight:600;margin-top:20px}
+.block .pill{display:inline-block;margin-top:18px;background:var(--navy);color:var(--gold);padding:8px 18px;border-radius:30px;font-weight:600}
+.block img{width:100%;height:auto;display:block;object-fit:contain;background:var(--navy)}
+/* projects */
+.proj h2{color:var(--teal)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pcard{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--teal);padding:26px;transition:transform .25s,border-color .25s}
+.pcard:hover{transform:translateY(-6px);border-top-color:var(--gold)}
+.pcard h3{font-size:1.35rem;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.chips li{list-style:none;font-size:13.5px;background:rgba(31,138,149,.14);color:var(--teal);padding:3px 10px;border-radius:20px;font-weight:600}
+.pcard .when{color:var(--gold);font-weight:600;font-size:15px}
+/* internships timeline */
+.tl{background:var(--navy2);color:#fff}
+.tl h2{color:var(--aqua)}
+.tl ol{list-style:none;position:relative;padding-left:40px}
+.tl ol::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:var(--gold);transform-origin:top}
+.tl li{position:relative;padding-bottom:38px}
+.tl li::before{content:"";position:absolute;left:-40px;top:6px;width:21px;height:21px;border-radius:50%;background:var(--navy2);border:4px solid var(--gold)}
+.tl h3{font-size:1.4rem}
+.tl .when{color:var(--aqua);font-weight:600;font-size:15px}
+.tl .sub{color:#b9cbe0}
+.tl p{max-width:62ch}
+/* patents */
+.pat{background:var(--navy);color:#fff}
+.pat h2{color:var(--gold)}
+.pat .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.pcd{border:2px solid var(--gold);padding:30px;position:relative;background:rgba(255,255,255,.04)}
+.pcd .no{font:600 1.5rem 'Bricolage Grotesque';color:var(--aqua);margin-bottom:12px}
+.pcd h3{font-size:1.35rem;margin-bottom:10px}
+.pcd p{color:#d2deec}
+.pcd .stamp{position:absolute;top:-16px;right:18px;background:var(--gold);color:var(--navy);padding:4px 14px;font-weight:600;transform:rotate(3deg)}
+.pcd .meta{margin-top:14px;font-size:14.5px;color:#9fb6d0}
+/* publication */
+.pub{background:#fbf8f0;color:#1d2433}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pub{background:#101f3a;color:#e8eef6}}
+:root[data-theme="dark"] .pub{background:#101f3a;color:#e8eef6}
+.pub h2,.pub h3{font-family:Newsreader,Georgia,serif;font-weight:600}
+.pub .paper{border-left:6px solid var(--gold);padding:6px 0 6px 28px;margin-bottom:56px;max-width:760px}
+.pub .paper h3{font-size:clamp(1.5rem,3.2vw,2.2rem);font-style:italic;line-height:1.25;margin:8px 0 12px}
+.pub p,.pub .paper .sub{font-family:Newsreader,Georgia,serif;font-size:1.15rem;line-height:1.75}
+.pub .sub{color:inherit;opacity:.75}
+.talk{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:center}
+.talk img{width:100%;border-radius:4px;border:1px solid var(--line)}
+/* skills */
+.skl h2{color:var(--navy)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .skl h2{color:var(--aqua)}}
+:root[data-theme="dark"] .skl h2{color:var(--aqua)}
+.sk{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.sk div{background:var(--card);border:1px solid var(--line);border-radius:60px 8px 60px 8px;padding:24px 30px}
+.sk h3{font-size:1.15rem;margin-bottom:10px;color:var(--teal)}
+.sk .chips{margin:0}
+.sk .chips li{background:var(--navy);color:#fff}
+/* education */
+.edu{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.edu h2{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;align-items:end}
+.step{padding:26px;color:#fff;border-radius:6px 6px 0 0}
+.step:nth-child(1){background:var(--navy);min-height:300px}
+.step:nth-child(2){background:var(--teal);min-height:230px}
+.step:nth-child(3){background:#2b6f8f;min-height:170px}
+.step .yr{color:var(--gold);font-weight:600}
+.step h3{font-size:1.25rem;margin:6px 0}
+.step b{display:block;font:800 2rem 'Bricolage Grotesque';margin-top:10px}
+.step p{font-size:15px;opacity:.9}
+/* certifications */
+.cert h2{color:var(--navy)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cert h2{color:var(--aqua)}}
+:root[data-theme="dark"] .cert h2{color:var(--aqua)}
+.cg{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.tk{background:var(--card);border:2px dashed var(--teal);border-radius:12px;padding:22px 26px;position:relative}
+.tk::after{content:"";position:absolute;right:-2px;top:50%;width:18px;height:18px;margin-top:-9px;background:var(--bg);border-radius:50%;border:2px solid var(--teal);border-right-color:transparent}
+.tk h3{font-size:1.2rem;margin-bottom:4px}
+.tk .g{display:inline-block;margin-top:8px;background:var(--gold);color:var(--navy);font-weight:600;padding:2px 12px;border-radius:20px;font-size:14px}
+/* contact */
+.thumb{display:block;width:100%;max-width:300px;margin-top:16px;border:2px solid var(--line);border-radius:4px;cursor:zoom-in}.block .thumb{max-width:170px;border-color:var(--navy)}.tl .thumb{border-color:var(--gold)}.talk .thumb{max-width:300px}#lb{position:fixed;inset:0;background:rgba(7,18,36,.93);display:none;z-index:98;align-items:center;justify-content:center;padding:20px}#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;border-radius:4px}
+.con{background:var(--teal);color:#fff;text-align:center;padding:110px 0}
+.con h2{color:#fff;font-size:clamp(2.4rem,7vw,4.8rem)}
+.con .mail{display:inline-block;color:var(--navy);background:var(--gold);font:800 clamp(1.1rem,3.4vw,1.9rem) 'Bricolage Grotesque';padding:16px 30px;border-radius:6px;text-decoration:none;overflow-wrap:anywhere}
+.con .actions{justify-content:center;margin-top:30px}
+.con .btn{border-color:#fff}
+.con p{margin-top:22px}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at var(--mx,72%) var(--my,30%),rgba(224,173,58,.28),transparent 38%)}
+#fx,#cf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{z-index:1}
+#cf{z-index:3}
+.rib{position:relative;z-index:2;background:var(--gold);color:var(--navy);overflow:hidden;white-space:nowrap;font:800 1.2rem 'Bricolage Grotesque';padding:13px 0;margin:48px 0 80px;transform:rotate(-1.2deg) scale(1.04)}
+.rib div{display:inline-block}
+.rib span{margin:0 26px}
+.ach::before{content:"";position:absolute;left:50%;top:62%;width:1700px;height:1700px;margin:-850px 0 0 -850px;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(rgba(224,173,58,.2) 0 7deg,transparent 7deg 22deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 62%);mask:radial-gradient(circle,#000 8%,transparent 62%)}
+.ach .wrap{position:relative;z-index:2;padding-bottom:100px}
+.block{position:relative}
+.block::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.6) 50%,transparent 60%);transform:translateX(-130%)}
+@media(prefers-reduced-motion:no-preference){
+@keyframes kb{from{transform:translate3d(0,var(--py,0px),0) scale(1)}to{transform:translate3d(0,var(--py,0px),0) scale(1.08)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes shine{0%{transform:translateX(-130%)}35%,100%{transform:translateX(130%)}}
+@keyframes pan{from{object-position:50% 8%}to{object-position:50% 75%}}
+.hero .bg{animation:kb 24s ease-in-out infinite alternate}
+.ach::before{animation:spin 70s linear infinite}
+.rib div{animation:mq 32s linear infinite}
+.block::after{animation:shine 5s ease-in-out 1.5s infinite}
+}
+:root{--bgimg:url(images/background.jpg)}
+#gfx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.proj,.skl,.cert{background-image:radial-gradient(circle at 15% 20%,rgba(31,138,149,.16),transparent 42%),radial-gradient(circle at 85% 75%,rgba(224,173,58,.2),transparent 42%);background-size:160% 160%}
+.tl,.pat{background-image:linear-gradient(rgba(127,212,217,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(127,212,217,.08) 1px,transparent 1px);background-size:46px 46px}
+.pub,.edu{background-image:radial-gradient(circle at 90% 10%,rgba(224,173,58,.18),transparent 40%)}
+.con{position:relative;overflow:hidden}
+.cbg{position:absolute;inset:0;z-index:0;background:var(--bgimg) 50% 28%/cover}
+.con::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(31,138,149,.7),rgba(15,39,71,.78))}
+.con .wrap{position:relative;z-index:2}
+@media(prefers-reduced-motion:no-preference){
+@keyframes drift{from{background-position:0% 0%}to{background-position:100% 100%}}
+@keyframes grid{to{background-position:46px 46px}}
+.proj,.skl,.cert{animation:drift 16s ease-in-out infinite alternate}
+.tl,.pat{animation:grid 6s linear infinite}
+.cbg{animation:kb 26s ease-in-out infinite alternate}
+}
+/* motion: only when allowed */
+@media(prefers-reduced-motion:no-preference){
+.wave path{animation:sig 5s ease-out forwards}
+@keyframes sig{from{stroke-dashoffset:2400}to{stroke-dashoffset:0}}
+.js section .rv{opacity:0;transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1),clip-path 1.2s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--i,0)*130ms)}
+.js .ach .rv{transform:scale(.88)}
+.js .proj .rv{transform:translateY(70px) rotate(2deg)}
+.js .tl .rv{transform:translateX(-60px)}
+.js .tl ol::before{transform:scaleY(0);transition:transform 1.6s ease-out}
+.js .tl.in ol::before{transform:none}
+.js .pat .rv{transform:perspective(900px) rotateX(-45deg);transform-origin:top}
+.js .pub .rv{transform:translateX(-60px)}
+.js .skl .rv{transform:scale(.5) rotate(-4deg)}
+.js .edu .rv{transform:translateY(120px)}
+.js .cert .rv{transform:translateX(-50px) rotate(-8deg)}
+.js .con .rv{transform:translateY(40px) scale(.9)}
+.js section .rv.in{opacity:1;transform:none;clip-path:inset(0)}
+}
+@media(max-width:820px){
+.hero-in{grid-template-columns:1fr;gap:28px}
+.portrait{width:180px;order:-1}
+.block,.pat .grid,.talk{grid-template-columns:1fr}
+.block img{min-height:0}
+.pgrid,.sk,.cg,.steps{grid-template-columns:1fr}
+.step{min-height:0!important}
+section{padding:68px 0}
+}
 </style>
 </head>
 <body>
-<header>
-<nav class="wrap"><a href="#projects">Projects</a><a href="#experience">Internships</a><a href="#research">Patents and paper</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
-<div class="wrap hero"><div>
-<h1>Olimaya K.G</h1>
+<div id="lb" aria-label="Image viewer"><img alt=""></div><canvas id="gfx" aria-hidden="true"></canvas><div id="dot"></div><div id="ring"></div>
+
+<header class="hero" id="top">
+<div class="bg"></div><canvas id="fx" aria-hidden="true"></canvas>
+<nav class="wrap" aria-label="Sections"><a href="#achievement">Achievement</a><a href="#projects">Projects</a><a href="#internships">Internships</a><a href="#patents">Patents</a><a href="#publication">Publication</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></nav>
+<div class="wrap hero-in">
+<div>
+<h1>Olimaya <span>K.G</span></h1>
 <p class="role">Electronics and Communication Engineering student</p>
-<p class="intro">I build real-time applications, from sensor hardware to computer vision. I'm looking for a software or embedded systems role where I can apply these skills and keep learning.</p>
-<div class="actions"><a href="mailto:olimayakg536@gmail.com">Email me</a><a href="https://github.com/olimayakg536">GitHub</a><a href="https://www.linkedin.com/in/olimaya-k-g-001134370">LinkedIn</a><a href="https://leetcode.com/u/1qr6rNUJc0/">LeetCode</a></div>
+<p class="intro">I enjoy building real-time applications, from sensor hardware to computer vision. I’m looking for a software or embedded systems role where I can use these skills and keep learning.</p>
+<div class="actions"><a class="btn main" href="#achievement">See my top result</a><a class="btn" href="#contact">Get in touch</a></div>
 </div>
-<img src="photo.jpg" alt="Portrait of Olimaya K.G" width="188" height="215"></div>
-<svg class="signal" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#7fd4d9" stroke-width="2" vector-effect="non-scaling-stroke" d="M0 40H180V12H240V40H300V12H330V40H480C510 40 510 8 540 8S570 50 600 50 630 20 660 28 690 40 720 40H900V12H1020V40H1200"/></svg>
+<img class="portrait" src="images/photo.jpg" alt="Portrait of Olimaya K.G" width="250" height="286">
+</div>
+<svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#e0ad3a" stroke-width="2" vector-effect="non-scaling-stroke" d="M0 44H180V14H240V44H300V14H330V44H480C510 44 510 8 540 8S570 54 600 54 630 22 660 30 690 44 720 44H900V14H1020V44H1200"/></svg>
 </header>
-<main class="wrap">
-<div class="award"><h2>Top 10 finalist, Capgemini BrandQuest 2026</h2><p>Ranked in the top 10 of about 2 lakh participants in this national-level competition and won a ₹10,000 cash prize.</p></div>
-<section id="projects"><h2>Projects</h2>
-<article class="row"><p class="when">January 2026</p><div><h3>Leaf disease detection</h3><p class="sub">Python, OpenCV, TensorFlow, Keras, CNN</p><p>A CNN-based system that classifies leaf images as healthy or diseased, with real-time detection to support early diagnosis in precision agriculture.</p></div></article>
-<article class="row"><p class="when">May 2025</p><div><h3>Face mask detection</h3><p class="sub">Python, OpenCV, TensorFlow, Keras</p><p>Detects masked and unmasked faces from a live webcam using face detection and image classification.</p></div></article>
-<article class="row"><p class="when">December 2024</p><div><h3>Smart food freshness label</h3><p class="sub">Arduino / PIC, MQ gas sensors, temperature and humidity sensors</p><p>Monitors food quality from combined sensor data and raises a visual alert when it detects spoilage.</p></div></article>
-</section>
 
-<section id="experience"><h2>Internships and training</h2>
-<article class="row"><p class="when">January 2026</p><div><h3>Web development intern</h3><p class="sub">Qbatzclay, Tenkasi</p><p>Built responsive interfaces with HTML, CSS, JavaScript and React.js, working with component-based design and debugging.</p></div></article>
-<article class="row"><p class="when">May to June 2025</p><div><h3>Learner, NTC thermistors</h3><p class="sub">Sth Sensors Pvt. Ltd., Coimbatore</p><p>Learned thermistor manufacturing, testing and calibration, and assisted with quality inspection and documentation.</p></div></article>
-<article class="row"><p class="when">March to April 2024</p><div><h3>Embedded systems trainee</h3><p class="sub">Emglitz Technologies, Coimbatore</p><p>Trained in Embedded C, microcontroller applications, hardware interfacing and debugging.</p></div></article>
-</section>
+<main>
+<section class="ach" id="achievement"><canvas id="cf" aria-hidden="true"></canvas><div class="rib" aria-hidden="true"><div><span>Capgemini BrandQuest 2026 finalist</span><span>★</span><span>Top 10 of about 2 lakh participants</span><span>★</span><span>₹10,000 cash prize</span><span>★</span></div></div><div class="wrap">
+<div class="block rv">
+<div class="txt">
+<div class="big"><small>Top</small><b id="cnt">10</b></div>
+<h2>Capgemini BrandQuest 2026 finalist</h2>
+<p>Ranked in the top 10 out of about 2 lakh participants in a national-level competition.</p>
+<span class="pill">Won a ₹10,000 cash prize</span><img class="thumb" src="images/capgemini.jpg" alt="College congratulation poster for Olimaya, Capgemini BrandQuest 2026 finalist" loading="lazy" tabindex="0" role="button">
+</div>
+<img src="images/capgemini1.jpg" alt="Olimaya holding the Capgemini BrandQuest finalist trophy" loading="lazy">
+</div>
+</div></section>
 
-<section id="research"><h2>Patents and paper</h2>
-<article class="row"><p class="when">April 2026</p><div><h3>AI-based energy-aware backup communication system for army soldiers</h3><p class="sub">Published patent application 202641036664 A</p><p>AI-based power management with battery monitoring, fault detection and energy optimisation for reliable communication in extreme environments.</p></div></article>
-<article class="row"><p class="when">March 2026</p><div><h3>AI-powered public complaint management platform</h3><p class="sub">Published patent application 202641032442 A</p><p>Real-time complaint registration, tracking and escalation, with secure authentication and automated routing.</p></div></article>
-<article class="row"><p class="when">May 2025</p><div><h3>A novel intrusion detection framework using discriminant analysis and divergence metrics for detecting anomalies in networks</h3><p class="sub">IEEE conference paper, V S B College of Engineering Technical Campus</p><p>A network anomaly detection study.</p></div></article>
-</section>
+<section class="proj" id="projects"><div class="wrap">
+<h2 class="rv">Projects</h2>
+<div class="pgrid">
+<article class="pcard rv"><p class="when">January 2026</p><h3>Leaf disease detection</h3><ul class="chips"><li>Python</li><li>OpenCV</li><li>TensorFlow</li><li>Keras</li><li>CNN</li></ul><p>A CNN-based system that classifies leaf images as healthy or diseased. Real-time detection supports early diagnosis in precision agriculture.</p></article>
+<article class="pcard rv"><p class="when">May 2025</p><h3>Face mask detection</h3><ul class="chips"><li>Python</li><li>OpenCV</li><li>TensorFlow</li><li>Keras</li></ul><p>Finds mask and no-mask faces in live webcam video using face detection and image classification. Models were trained and evaluated for reliable monitoring.</p></article>
+<article class="pcard rv"><p class="when">December 2024</p><h3>Smart food freshness label</h3><ul class="chips"><li>Arduino / PIC</li><li>MQ gas sensors</li><li>Temperature and humidity sensors</li></ul><p>Combines gas, temperature and humidity readings to judge food quality, and gives a visual alert when spoilage is detected.</p></article>
+</div>
+</div></section>
 
-<section id="skills"><h2>Skills</h2>
-<div class="row"><h3>Programming</h3><p>Python, C, C++, Java, SQL, data structures, OOP</p></div><div class="row"><h3>Web</h3><p>HTML, CSS, JavaScript, React.js</p></div><div class="row"><h3>Libraries</h3><p>OpenCV, TensorFlow, Keras</p></div><div class="row"><h3>Office</h3><p>Excel, Word, PowerPoint</p></div></section>
+<section class="tl" id="internships"><div class="wrap">
+<h2 class="rv">Internships</h2>
+<ol>
+<li class="rv"><p class="when">January 2026</p><h3>Web development intern</h3><p class="sub">Qbatzclay, Tenkasi</p><p>Built responsive web interfaces with HTML, CSS, JavaScript and React.js. Gained experience in component-based design, debugging and teamwork.</p><img class="thumb" src="images/qbatzclay_Internship.jpg" alt="Qbatzclay internship completion certificate" loading="lazy" tabindex="0" role="button"></li>
+<li class="rv"><p class="when">June 2025</p><h3>Learner, NTC thermistors</h3><p class="sub">Sth Sensors Pvt. Ltd., Coimbatore</p><p>Learned thermistor manufacturing, testing and calibration in an industrial setting, and assisted with quality inspection and process documentation.</p><img class="thumb" src="images/sth_sensors_Internship.jpg" alt="Sth Sensors internship certificate" loading="lazy" tabindex="0" role="button"></li>
+<li class="rv"><p class="when">February to March 2024</p><h3>Embedded systems trainee</h3><p class="sub">Emglitz Technologies, Coimbatore</p><p>Trained in Embedded C and microcontroller-based applications, with hands-on practice in hardware interfacing, development boards and debugging.</p><img class="thumb" src="images/Embedded_intern.jpg" alt="Emglitz Technologies internship completion certificate" loading="lazy" tabindex="0" role="button"></li>
+</ol>
+</div></section>
 
-<section id="education"><h2>Education</h2>
-<article class="row"><p class="when">2023 to 2027</p><div><h3>B.E. Electronics and Communication Engineering</h3><p class="sub">V S B College of Engineering Technical Campus, Coimbatore</p><p>CGPA 8.21</p></div></article>
-<article class="row"><p class="when">2022 to 2023</p><div><h3>Higher secondary (HSC)</h3><p class="sub">Sri P. Mallaiyan Matriculation Higher Secondary School, Coimbatore</p><p>78%</p></div></article>
-<article class="row"><p class="when">2019 to 2021</p><div><h3>Secondary (SSLC)</h3><p class="sub">Sri P. Mallaiyan Matriculation Higher Secondary School, Coimbatore</p><p>All pass</p></div></article>
-</section>
+<section class="pat" id="patents"><div class="wrap">
+<h2 class="rv">Patents</h2>
+<div class="grid">
+<article class="pcd rv"><span class="stamp">Published</span><p class="no">202641036664 A</p><h3>AI-based energy-aware backup communication system for army soldiers</h3><p>AI monitoring of battery voltage spots degradation early. A piezoelectric energy harvester charges a backup super-capacitor that can send emergency voice clips and distress signals if the main battery fails.</p><p class="meta">Named inventor. Filed 26 March 2026, published 10 April 2026.</p><img class="thumb" src="images/Ai_based_energy_patent.jpg" alt="Patent office publication page for application 202641036664 A" loading="lazy" tabindex="0" role="button"></article>
+<article class="pcd rv"><span class="stamp">Published</span><p class="no">202641032442 A</p><h3>AI-powered public complaint management platform</h3><p>A civic kiosk where citizens log in securely, register complaints and track them in real time. Complaints are routed to the right department and escalate if unresolved, with large buttons, voice guidance and multilingual support.</p><p class="meta">Named inventor. Filed 18 March 2026, published 27 March 2026.</p><img class="thumb" src="images/ai_powered_patent.jpg" alt="Patent office publication page for application 202641032442 A" loading="lazy" tabindex="0" role="button"></article>
+</div>
+</div></section>
 
-<section id="certifications"><h2>Certifications</h2>
-<article class="row"><p class="when">January to April 2026</p><div><h3>ServiceNow Virtual Internship</h3><p class="sub">ServiceNow</p></div></article><article class="row"><p class="when">May to June 2025</p><div><h3>5G Wireless Standard Design</h3><p class="sub">NPTEL</p></div></article><article class="row"><p class="when">April to September 2023</p><div><h3>C Programming, grade A</h3><p class="sub">Coregenic IT Institution, Coimbatore</p></div></article></section>
+<section class="pub" id="publication"><div class="wrap">
+<h2 class="rv">Publication</h2>
+<div class="paper rv"><p class="sub">IEEE conference paper, May 2025</p><h3>“A Novel Intrusion Detection Framework Using Discriminant Analysis and Divergence Metrics for Detecting Anomalies in Networks”</h3><p>V S B College of Engineering Technical Campus</p></div>
+<div class="talk rv"><img src="images/paper_presentation_1.jpg" alt="Olimaya presenting a paper at Sri Eshwar THIRAN 2026" loading="lazy"><div><h3>Paper presentation: AI in Action</h3><p>Presented at Sri Eshwar THIRAN 2026, held at Sri Eshwar College of Engineering, Coimbatore, on 4 to 6 February 2026.</p><img class="thumb" src="images/paper_presentatation.jpg" alt="Certificate of participation for the AI in Action paper presentation" loading="lazy" tabindex="0" role="button"></div></div>
+</div></section>
 
+<section class="skl" id="skills"><div class="wrap">
+<h2 class="rv">Skills</h2>
+<div class="sk">
+<div class="rv"><h3>Programming</h3><ul class="chips"><li>Python</li><li>C</li><li>C++</li><li>Java</li><li>SQL</li><li>Data structures</li><li>OOP</li></ul></div>
+<div class="rv"><h3>Web development</h3><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React.js</li></ul></div>
+<div class="rv"><h3>Libraries</h3><ul class="chips"><li>OpenCV</li></ul></div>
+<div class="rv"><h3>Office tools</h3><ul class="chips"><li>Excel</li><li>Word</li><li>PowerPoint</li></ul></div>
+</div>
+</div></section>
+
+<section class="edu" id="education"><div class="wrap">
+<h2 class="rv">Education</h2>
+<div class="steps">
+<article class="step rv"><p class="yr">2023 to 2027</p><h3>B.E. Electronics and Communication Engineering</h3><p>V S B College of Engineering Technical Campus, Coimbatore</p><b>CGPA 8.21</b></article>
+<article class="step rv"><p class="yr">2022 to 2023</p><h3>Higher secondary (HSC)</h3><p>Sri P. Mallaiyan Matriculation Higher Secondary School, Coimbatore</p><b>78%</b></article>
+<article class="step rv"><p class="yr">2019 to 2021</p><h3>Secondary (SSLC)</h3><p>Sri P. Mallaiyan Matriculation Higher Secondary School, Coimbatore</p></article>
+</div>
+</div></section>
+
+<section class="cert" id="certifications"><div class="wrap">
+<h2 class="rv">Certifications</h2>
+<div class="cg">
+<article class="tk rv"><h3>ServiceNow Virtual Internship</h3><p class="sub">ServiceNow University, issued April 2026</p><img class="thumb" src="images/service_now.jpg" alt="ServiceNow virtual internship certificate" loading="lazy" tabindex="0" role="button"></article>
+<article class="tk rv"><h3>5G Wireless Standard Design</h3><p class="sub">NPTEL, IIT Kanpur, July to October 2025</p><img class="thumb" src="images/Nptel_5g_wireless.jpg" alt="NPTEL 5G Wireless Standard Design certificate" loading="lazy" tabindex="0" role="button"></article>
+<article class="tk rv"><h3>C Language</h3><p class="sub">Coregenic Institution, May to June 2023</p><span class="g">Grade A</span><img class="thumb" src="images/C_language.jpg" alt="Coregenic C Language certificate of merit" loading="lazy" tabindex="0" role="button"></article>
+<article class="tk rv"><h3>Core Java</h3><p class="sub">Coregenic Institution, July to August 2023</p><span class="g">Grade A</span><img class="thumb" src="images/core_java.jpg" alt="Coregenic Core Java certificate of merit" loading="lazy" tabindex="0" role="button"></article>
+</div>
+</div></section>
 </main>
-<footer id="contact"><div class="wrap"><h2>Contact</h2><p>Coimbatore, Tamil Nadu</p><p><a href="mailto:olimayakg536@gmail.com">olimayakg536@gmail.com</a></p><div class="actions"><a href="https://github.com/olimayakg536">GitHub</a><a href="https://www.linkedin.com/in/olimaya-k-g-001134370">LinkedIn</a><a href="https://leetcode.com/u/1qr6rNUJc0/">LeetCode</a></div></div></footer>
+
+<section class="con" id="contact"><div class="cbg"></div><div class="wrap">
+<h2 class="rv">Let’s talk</h2>
+<a class="mail rv" href="mailto:olimayakg536@gmail.com">olimayakg536@gmail.com</a>
+<div class="actions rv"><a class="btn" href="https://www.linkedin.com/in/olimaya-k-g-001134370">LinkedIn</a><a class="btn" href="https://github.com/olimayakg536">GitHub</a><a class="btn" href="https://leetcode.com/u/1qr6rNUJc0/">LeetCode</a></div>
+<p class="rv">Coimbatore, Tamil Nadu</p>
+</div></section>
+
+<script>
+(function(){
+var d=document,root=d.documentElement,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+root.classList.add('js');
+var dot=d.getElementById('dot'),ring=d.getElementById('ring');
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+var x=0,y=0,rx=0,ry=0,on=false;
+addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;if(!on){on=true;rx=x;ry=y;root.classList.add('cur')}
+dot.style.transform='translate('+x+'px,'+y+'px)';
+if(rm)ring.style.transform='translate('+x+'px,'+y+'px)'});
+d.addEventListener('mouseover',function(e){ring.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button')))});
+if(!rm){(function loop(){rx+=(x-rx)*.14;ry+=(y-ry)*.14;ring.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(loop)})()}
+}
+var lb=d.getElementById('lb'),li=lb.firstChild;function openI(i){li.src=i.src;li.alt=i.alt;lb.classList.add('on')}
+d.addEventListener('click',function(e){var t=e.target;if(t.classList&&t.classList.contains('thumb'))openI(t);else lb.classList.remove('on')});
+d.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on');else if(e.key==='Enter'&&d.activeElement.classList.contains('thumb'))openI(d.activeElement)});
+d.querySelectorAll('section,footer').forEach(function(s){s.querySelectorAll('.rv').forEach(function(el,i){el.style.setProperty('--i',i%6)})});
+var hero=d.getElementById('top'),bgEl=hero.querySelector('.bg'),rb=d.querySelector('.rib div');if(rb)rb.innerHTML=rb.innerHTML+rb.innerHTML+rb.innerHTML+rb.innerHTML;
+if(!rm){hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();hero.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');hero.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});addEventListener('scroll',function(){if(scrollY<1400)bgEl.style.setProperty('--py',(scrollY*.25)+'px')},{passive:true});sparks()}
+function sparks(){var c=d.getElementById('fx'),g=c.getContext('2d'),W,H,P=[];function size(){W=c.width=hero.offsetWidth;H=c.height=hero.offsetHeight}size();addEventListener('resize',size);for(var i=0;i<46;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.6,v:Math.random()*.5+.2,a:Math.random()*6});(function f(){g.clearRect(0,0,W,H);P.forEach(function(p){p.y-=p.v;p.a+=.03;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}g.globalAlpha=.35+.35*Math.sin(p.a);g.fillStyle='#e0ad3a';g.beginPath();g.arc(p.x+Math.sin(p.a)*8,p.y,p.r,0,7);g.fill()});requestAnimationFrame(f)})()}
+function confetti(){var c=d.getElementById('cf'),s=c.parentNode,g=c.getContext('2d'),W=c.width=s.offsetWidth,H=c.height=s.offsetHeight,cols=['#e0ad3a','#7fd4d9','#1f8a95','#ffffff','#f2c25b'],P=[],t=0;for(var i=0;i<150;i++)P.push({x:W/2+(Math.random()-.5)*220,y:H*.45,vx:(Math.random()-.5)*16,vy:-Math.random()*15-4,w:Math.random()*8+4,h:Math.random()*5+3,c:cols[i%5],r:Math.random()*6,vr:(Math.random()-.5)*.4});(function f(){g.clearRect(0,0,W,H);t++;P.forEach(function(p){p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h);g.restore()});if(t<260)requestAnimationFrame(f);else g.clearRect(0,0,W,H)})()}
+if(!rm)gsparks();
+function gsparks(){var c=d.getElementById('gfx'),g=c.getContext('2d'),W,H,P=[];function size(){W=c.width=innerWidth;H=c.height=innerHeight}size();addEventListener('resize',size);for(var i=0;i<38;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.8,v:Math.random()*.6+.25,a:Math.random()*6,k:i%3});(function f(){g.clearRect(0,0,W,H);P.forEach(function(p){p.y-=p.v;p.a+=.025;if(p.y<-6){p.y=H+6;p.x=Math.random()*W}g.globalAlpha=.4+.3*Math.sin(p.a);g.fillStyle=p.k?'#e0ad3a':'#7fd4d9';g.beginPath();g.arc(p.x+Math.sin(p.a)*10,p.y,p.r,0,7);g.fill()});requestAnimationFrame(f)})()}
+var cdone=0;function count(){var n=d.getElementById('cnt');if(rm||!n||cdone)return;cdone=1;confetti();var v=0;n.textContent=0;var t=setInterval(function(){v++;n.textContent=v;if(v>=10)clearInterval(t)},110)}
+var items=d.querySelectorAll('.rv,section');
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='achievement')count()}})},{threshold:.12});
+items.forEach(function(el){io.observe(el)});
+}else{items.forEach(function(el){el.classList.add('in')})}
+function chk(){items.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight*.9&&r.bottom>0&&!el.classList.contains('in')){el.classList.add('in');if(el.id==='achievement')count()}})}
+addEventListener('scroll',chk,{passive:true});setTimeout(chk,300);
+})();
+</script>
 </body>
 </html>
