@@ -180,15 +180,31 @@ main section+section:before{content:"\2726";display:block;position:absolute;top:
 #up{position:fixed;right:20px;bottom:20px;z-index:15;width:58px;height:58px;border:0;border-radius:50%;cursor:pointer;background:conic-gradient(#c3a6ff,#f0a6e6 var(--p,0%),#ffffff22 0);box-shadow:0 0 22px rgba(195,166,255,.55);opacity:0;visibility:hidden;translate:0 20px;transition:.3s}
 #up:after{content:"\2191";position:absolute;inset:5px;border-radius:50%;background:#1d1538;color:#efe6ff;font:24px/48px system-ui}
 #up.show{opacity:1;visibility:visible;translate:0 0}#up:hover{scale:1.12}#up:focus-visible{outline:2px solid #efe6ff;outline-offset:4px}
-#girl{position:fixed;left:0;bottom:4px;width:52px;z-index:14;cursor:pointer;filter:drop-shadow(0 0 5px #efe6ffaa)}
-#girl .leg{stroke:#e9b48f;stroke-width:5;fill:none;stroke-linecap:round;transform-box:view-box;transform-origin:30px 58px;animation:step .5s ease-in-out infinite alternate}
-#girl .leg.a{transform-origin:26px 60px}#girl .leg.b{transform-origin:34px 60px;animation-direction:alternate-reverse}
-@keyframes step{from{rotate:18deg}to{rotate:-18deg}}
-@media(max-width:700px){#girl{width:40px}}
-@media(prefers-reduced-motion:reduce){#girl{display:none}}
+/* power-on intro */
+#boot{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 50%,#2c1d52,#140f26 70%);display:grid;place-items:center;cursor:pointer;clip-path:circle(150% at 50% 50%);transition:clip-path .9s ease-in}
+#boot.out{clip-path:circle(0 at 50% 50%);pointer-events:none}
+#boot svg{position:absolute;inset:0;width:100%;height:100%}
+#boot path{fill:none;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;animation:trace 1.5s ease-in-out forwards;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 6px #c3a6ff)}
+@keyframes trace{to{stroke-dashoffset:0}}
+#boot .chip{position:relative;text-align:center;padding:28px 40px;border:2px solid #c3a6ff;border-radius:18px;background:#1d1538;opacity:0;animation:power .8s 1.2s forwards;width:min(440px,86vw)}
+@keyframes power{0%{opacity:0;scale:.6}40%{opacity:1}55%{opacity:.3}100%{opacity:1;scale:1;box-shadow:0 0 70px #c3a6ffaa}}
+#boot b{display:block;font:500 clamp(2.4rem,9vw,3.6rem)/1.2 Newsreader,Georgia,serif;color:#f6f0ff;text-shadow:0 0 20px #c3a6ff;white-space:nowrap}
+#boot span{color:#f0a6e6}
+#boot small{position:absolute;bottom:24px;color:#a8b4c8;font-size:14px}
 </style>
 </head>
 <body>
+<script>
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash)return;
+const paths=['M0 100H220L300 180V300H430','M0 420H180L240 390H430','M0 520H130L230 450H340V340H430','M330 0V110L400 180V300','M1000 90H780L700 170V280H570','M1000 320H820L770 360H570','M1000 540H860L720 420V330H570','M670 600V480L580 400H520','M460 0V220','M420 600V470L470 420V380'];
+const b=document.createElement('div');b.id='boot';
+b.innerHTML='<svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">'+paths.map((d,i)=>`<path pathLength="1" stroke="${i%3?'#c3a6ff':'#f0a6e6'}" style="animation-delay:${i*.06}s" d="${d}"/>`).join('')+'</svg><div class="chip"><b>Olimaya K.G</b><span>Powering on portfolio</span></div><small>Tap anywhere to skip</small>';
+document.body.appendChild(b);
+let done=false;const end=()=>{if(done)return;done=true;b.classList.add('out');setTimeout(()=>b.remove(),1000);removeEventListener('keydown',end)};
+b.onclick=end;addEventListener('keydown',end);setTimeout(end,3000);
+})();
+</script>
 <canvas id="live" aria-hidden="true"></canvas>
 <div id="lb" role="dialog" aria-label="Image viewer"><img alt=""></div><div id="dot"></div><div id="ring"></div>
 <nav aria-label="Sections"><a href="#achievement">Achievement</a><a href="#projects">Projects</a><a href="#internships">Internships</a><a href="#patents">Patents</a><a href="#publication">Publication</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></nav>
@@ -351,31 +367,5 @@ const a=i*Math.PI/6;p.animate([{transform:'none',opacity:1},{transform:`translat
 function f(){const d=document.documentElement,m=d.scrollHeight-innerHeight;u.style.setProperty('--p',(m>0?scrollY/m*100:0)+'%');u.classList.toggle('show',scrollY>400)}
 addEventListener('scroll',f,{passive:true});f();
 u.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})();
-</script>
-<div id="girl" aria-hidden="true"><svg viewBox="0 0 60 84" width="100%">
-<g class="leg a"><path d="M26 60v17h-5" /></g><g class="leg b"><path d="M34 60v17h5"/></g>
-<circle cx="13" cy="30" r="7" fill="#3a2430"/><circle cx="47" cy="30" r="7" fill="#3a2430"/>
-<circle cx="30" cy="22" r="17" fill="#3a2430"/><circle cx="30" cy="25" r="13" fill="#e9b48f"/>
-<path d="M17 22C20 9 40 7 44 23 37 22 32 18 30 14 27 19 22 22 17 22z" fill="#3a2430"/>
-<circle cx="25" cy="26" r="1.8" fill="#2a1a24"/><circle cx="35" cy="26" r="1.8" fill="#2a1a24"/>
-<circle cx="21.5" cy="30" r="2.4" fill="#f08fb0" opacity=".7"/><circle cx="38.500" cy="30" r="2.4" fill="#f08fb0" opacity=".7"/>
-<path d="M26 31q4 4 8 0" fill="none" stroke="#8a3f52" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M23 40L12 52M37 40l11 12" stroke="#e9b48f" stroke-width="4" stroke-linecap="round"/>
-<path d="M24 38h12l10 25q-16 6-32 0z" fill="#c3a6ff"/><path d="M24 38q6 7 12 0" fill="#efe6ff"/>
-<circle cx="13" cy="23" r="4" fill="#f0a6e6"/><circle cx="47" cy="23" r="4" fill="#f0a6e6"/></svg></div>
-<script>
-(function(){
-const g=document.getElementById('girl');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-let x=20,dir=1,jump=-1,next=2,last=null;
-g.onclick=()=>{if(jump<0)jump=0};
-requestAnimationFrame(function move(now){
-const dt=last===null?0:Math.min(.05,(now-last)/1000);last=now;
-const max=innerWidth-g.offsetWidth-95;
-x+=dir*45*dt;if(x>max){x=max;dir=-1}if(x<10){x=10;dir=1}
-next-=dt;if(next<=0&&jump<0){jump=0;next=2.5+Math.random()*3}
-let y=0;if(jump>=0){jump+=dt/.7;if(jump>=1)jump=-1;else y=-Math.sin(jump*Math.PI)*55}
-g.style.transform=`translate(${x}px,${y}px) scaleX(${dir})`;
-requestAnimationFrame(move)});
-})();
 </script>
 </body></html>
