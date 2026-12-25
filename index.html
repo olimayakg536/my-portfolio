@@ -191,6 +191,43 @@ main section+section:before{content:"\2726";display:block;position:absolute;top:
 #boot b{display:block;font:500 clamp(2.4rem,9vw,3.6rem)/1.2 Newsreader,Georgia,serif;color:#f6f0ff;text-shadow:0 0 20px #c3a6ff;white-space:nowrap}
 #boot span{color:#f0a6e6}
 #boot small{position:absolute;bottom:24px;color:#a8b4c8;font-size:14px}
+/* circuit-board journey */
+.jr{background-color:rgba(20,15,38,.5)}
+.jr [data-t=edu]{--c:#c3a6ff}.jr [data-t=exp]{--c:#f0a6e6}.jr [data-t=proj]{--c:#8fd0ff}.jr [data-t=win]{--c:#ffd27a}.jr [data-t=next]{--c:#efe6ff}
+.jr .jintro{text-align:center;color:var(--mut);margin:-30px 0 26px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;list-style:none;margin-bottom:48px;font-size:14px;color:#d5dcea}
+.legend li:before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.board{position:relative;list-style:none;max-width:900px;margin:auto;--fill:0px}
+.board:before,.board:after{content:"";position:absolute;left:50%;top:0;width:4px;margin-left:-2px;border-radius:4px}
+.board:before{bottom:0;background:repeating-linear-gradient(#ffffff26 0 10px,transparent 10px 16px)}
+.board:after{height:var(--fill);background:linear-gradient(#c3a6ff,#f0a6e6);box-shadow:0 0 14px #c3a6ffcc}
+.board>li{position:relative;width:50%;padding:0 56px 44px 0;text-align:right}
+.board>li:nth-child(even){margin-left:50%;padding:0 0 44px 56px;text-align:left}
+.jc{padding:20px 24px;border:1px solid var(--line);border-radius:18px;background:var(--panel);transition:border-color .4s,box-shadow .4s}
+.jr h3{font-size:1.2rem;margin-bottom:6px}.jc p:last-child{font-size:15px;color:#cbd4e4}
+.board>li:before{content:"";position:absolute;z-index:1;top:26px;right:-11px;width:22px;height:22px;border-radius:50%;background:#140f26;border:3px solid #ffffff40;transition:.4s}
+.board>li:after{content:"";position:absolute;top:36px;right:0;width:56px;height:2px;background:#ffffff26;transition:background .4s}
+.board>li:nth-child(even):before{right:auto;left:-11px}.board>li:nth-child(even):after{right:auto;left:0}
+.board>li.lit:before{background:var(--c);border-color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent),0 0 22px var(--c)}
+.board>li.lit:after{background:var(--c)}
+.board>li.lit .jc{border-color:var(--c);box-shadow:0 0 26px -8px var(--c)}
+.board>li.lit .when{color:var(--c)}
+.board>li[data-next].lit:before{animation:ledpulse 1.6s ease-in-out infinite}
+@keyframes ledpulse{50%{box-shadow:0 0 0 12px transparent,0 0 30px var(--c)}}
+.js .jr .board>li.rv{translate:-40px 0}.js .jr .board>li:nth-child(even).rv{translate:40px 0}.js .jr .board>li.rv.in{translate:0 0}
+@media(max-width:760px){
+.board:before,.board:after{left:18px}
+.board>li,.board>li:nth-child(even){width:auto;margin-left:0;padding:0 0 32px 52px;text-align:left}
+.board>li:before,.board>li:nth-child(even):before{left:7px;right:auto}
+.board>li:after,.board>li:nth-child(even):after{left:18px;right:auto;width:34px}
+.js .jr .board>li.rv,.js .jr .board>li:nth-child(even).rv{translate:30px 0}}
+@media(prefers-reduced-motion:reduce){.board>li:before,.board>li:after,.jc{transition:none}.board>li[data-next].lit:before{animation:none}}
+#journey h2{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c3a6ff%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M2%2012h5l2.500-6%204%2012%202.500-6H22%22/%3E%3C/svg%3E")}
+nav a[href="#journey"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c3a6ff%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M2%2012h5l2.500-6%204%2012%202.500-6H22%22/%3E%3C/svg%3E")}
+/* journey fixes */
+.jr{overflow-x:clip}
+@media(min-width:1001px){nav{gap:8px}nav a{padding:7px 12px;font-size:15px}}
+.js .jr .board>li.rv.in:nth-child(n){translate:0 0}
 </style>
 </head>
 <body>
@@ -207,7 +244,7 @@ b.onclick=end;addEventListener('keydown',end);setTimeout(end,3000);
 </script>
 <canvas id="live" aria-hidden="true"></canvas>
 <div id="lb" role="dialog" aria-label="Image viewer"><img alt=""></div><div id="dot"></div><div id="ring"></div>
-<nav aria-label="Sections"><a href="#achievement">Achievement</a><a href="#projects">Projects</a><a href="#internships">Internships</a><a href="#patents">Patents</a><a href="#publication">Publication</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections"><a href="#achievement">Achievement</a><a href="#projects">Projects</a><a href="#internships">Internships</a><a href="#patents">Patents</a><a href="#publication">Publication</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#journey">Journey</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></nav>
 <header class="hero" id="top"><div class="wrap">
 <img class="portrait" src="images/photo.jpg" alt="Portrait of Olimaya K.G" width="150" height="150">
 <h1>Olimaya K.G</h1>
@@ -280,6 +317,10 @@ b.onclick=end;addEventListener('keydown',end);setTimeout(end,3000);
 </div>
 </div></section>
 
+<section class="jr" id="journey"><div class="wrap"><h2 class="rv">My journey</h2>
+<p class="jintro rv">From school to 2027. Each milestone lights up as you scroll.</p>
+<ul class="legend rv" aria-label="Colour key"><li data-t="edu">Education</li><li data-t="exp">Experience</li><li data-t="proj">Project</li><li data-t="win">Recognition</li></ul>
+<ol class="board"><li class="rv" data-t="edu"><div class="jc"><p class="when">2021</p><h3>SSLC completed</h3><p>Finished secondary school at Sri P. Mallaiyan Matriculation Higher Secondary School, Coimbatore.</p></div></li><li class="rv" data-t="edu"><div class="jc"><p class="when">2023</p><h3>HSC completed, B.E. begins</h3><p>Scored 78% in HSC, then joined B.E. Electronics and Communication Engineering at V S B College of Engineering Technical Campus.</p></div></li><li class="rv" data-t="exp"><div class="jc"><p class="when">April to September 2023</p><h3>C programming, grade A</h3><p>Completed a C programming course at Coregenic IT Institution, Coimbatore.</p></div></li><li class="rv" data-t="exp"><div class="jc"><p class="when">March to April 2024</p><h3>Embedded systems trainee</h3><p>Trained in Embedded C, microcontroller applications and hardware interfacing at Emglitz Technologies.</p></div></li><li class="rv" data-t="proj"><div class="jc"><p class="when">December 2024</p><h3>Smart food freshness label</h3><p>Built a sensor-based label that raises a visual alert when food starts to spoil.</p></div></li><li class="rv" data-t="proj"><div class="jc"><p class="when">May 2025</p><h3>Face mask detection and IEEE paper</h3><p>Built a webcam mask detector, and presented a paper on network intrusion detection at an IEEE conference.</p></div></li><li class="rv" data-t="exp"><div class="jc"><p class="when">May to June 2025</p><h3>Sensors and 5G</h3><p>Learned NTC thermistor manufacturing and testing at Sth Sensors, and completed the NPTEL course on 5G wireless standard design.</p></div></li><li class="rv" data-t="exp"><div class="jc"><p class="when">January 2026</p><h3>Web internship and leaf disease detection</h3><p>Interned in web development at Qbatzclay, built a CNN leaf disease classifier, and began the ServiceNow virtual internship (January to April).</p></div></li><li class="rv" data-t="win"><div class="jc"><p class="when">March and April 2026</p><h3>Two patent applications published</h3><p>An AI-powered public complaint platform, and an energy-aware backup communication system for army soldiers.</p></div></li><li class="rv" data-t="win"><div class="jc"><p class="when">2026</p><h3>Top 10 at Capgemini BrandQuest</h3><p>Ranked in the top 10 of about 2 lakh participants and won a ₹10,000 cash prize.</p></div></li><li class="rv" data-t="next" data-next><div class="jc"><p class="when">2027</p><h3>Graduation and first role</h3><p>B.E. completes in 2027. I'm looking for a software or embedded systems role.</p></div></li></ol></div></section>
 <section class="cert" id="certifications"><div class="wrap">
 <h2 class="rv">Certifications</h2>
 <div class="cg">
@@ -367,5 +408,15 @@ const a=i*Math.PI/6;p.animate([{transform:'none',opacity:1},{transform:`translat
 function f(){const d=document.documentElement,m=d.scrollHeight-innerHeight;u.style.setProperty('--p',(m>0?scrollY/m*100:0)+'%');u.classList.toggle('show',scrollY>400)}
 addEventListener('scroll',f,{passive:true});f();
 u.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})();
+</script>
+<script>
+(function(){
+const board=document.querySelector('.board');if(!board)return;
+const lis=[...board.children];
+function upd(){const r=board.getBoundingClientRect(),line=innerHeight*.62;
+board.style.setProperty('--fill',Math.max(0,Math.min(r.height,line-r.top))+'px');
+lis.forEach(li=>li.classList.toggle('lit',li.getBoundingClientRect().top+37<line))}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
 </script>
 </body></html>
