@@ -228,6 +228,28 @@ nav a[href="#journey"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3
 .jr{overflow-x:clip}
 @media(min-width:1001px){nav{gap:8px}nav a{padding:7px 12px;font-size:15px}}
 .js .jr .board>li.rv.in:nth-child(n){translate:0 0}
+/* message box */
+.mform{max-width:640px;margin:44px auto 0;padding:34px;border:1px solid var(--line);border-radius:22px;background:var(--panel);text-align:left}
+.mform h3{font-size:1.6rem;margin-bottom:6px}.mform .hint{color:var(--mut);font-size:15px;margin:0 0 22px!important}
+.mform label{display:block;margin-bottom:16px;color:#e3d6ff;font-size:15px}
+.mform input:not(.trap),.mform textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(20,15,38,.75);color:#f6f0ff;font:inherit;transition:border-color .25s,box-shadow .25s}
+.mform textarea{resize:vertical;min-height:130px}
+.mform input:focus,.mform textarea:focus{outline:0;border-color:#c3a6ff;box-shadow:0 0 0 3px rgba(195,166,255,.3)}
+.mform input.bad,.mform textarea.bad{border-color:#ff8fa3}
+.mform .trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.mform button{cursor:pointer;font:inherit;font-weight:600;margin-top:4px}
+.mform button:disabled{opacity:.6;cursor:wait}
+.mform .status{margin:14px 0 0!important;min-height:1.5em;font-size:15px}
+.mform .status.ok{color:#9be8b8}.mform .status.err{color:#ff9fb0}
+@media(max-width:600px){.mform{padding:24px 18px}}
+/* message box toggle */
+#openmsg{font:inherit;font-weight:600;cursor:pointer}
+.mform{position:relative}
+.mform:not([hidden]){animation:msgopen .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes msgopen{from{opacity:0;translate:0 -16px;scale:.97}}
+.mform .x{position:absolute;top:14px;right:16px;width:36px;height:36px;margin:0;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:#efe6ff;font-size:24px;line-height:1;cursor:pointer}
+.mform .x:hover{background:rgba(195,166,255,.2)}
+@media(prefers-reduced-motion:reduce){.mform:not([hidden]){animation:none}}
 </style>
 </head>
 <body>
@@ -335,7 +357,18 @@ b.onclick=end;addEventListener('keydown',end);setTimeout(end,3000);
 <section class="con" id="contact"><div class="wrap">
 <h2 class="rv">Let’s talk</h2>
 <a class="mail rv" href="mailto:olimayakg536@gmail.com">olimayakg536@gmail.com</a>
-<div class="actions rv"><a class="btn" href="https://www.linkedin.com/in/olimaya-k-g-001134370">LinkedIn</a><a class="btn" href="https://github.com/olimayakg536">GitHub</a><a class="btn" href="https://leetcode.com/u/1qr6rNUJc0/">LeetCode</a></div>
+<div class="actions rv"><button type="button" class="btn main" id="openmsg" aria-expanded="false" aria-controls="msgform">Send me a message</button><a class="btn" href="https://www.linkedin.com/in/olimaya-k-g-001134370">LinkedIn</a><a class="btn" href="https://github.com/olimayakg536">GitHub</a><a class="btn" href="https://leetcode.com/u/1qr6rNUJc0/">LeetCode</a></div>
+<form id="msgform" class="mform" novalidate hidden aria-label="Message box">
+<button type="button" class="x" id="closemsg" aria-label="Close message box">&times;</button>
+<h3>Send me a message</h3>
+<p class="hint">It goes straight to my email, and I'll reply to the address you enter.</p>
+<label>Your name<input name="name" type="text" autocomplete="name" required maxlength="80"></label>
+<label>Your email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+<label>Message<textarea name="message" rows="5" required maxlength="2000"></textarea></label>
+<input class="trap" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn main" type="submit">Send message</button>
+<p class="status" id="msgstatus" role="status" aria-live="polite"></p>
+</form>
 <p class="rv">Coimbatore, Tamil Nadu</p>
 </div></section>
 
@@ -352,7 +385,7 @@ q('.thumb').forEach(t=>{const open=()=>{last=t;big.src=t.src;big.alt=t.alt;lb.cl
 lb.onclick=close;addEventListener('keydown',e=>e.key==='Escape'&&close());
 if(!calm&&matchMedia('(pointer: fine)').matches){
 const d=document.getElementById('dot'),r=document.getElementById('ring');let x=0,y=0,a=0,b=0;
-addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;document.documentElement.classList.add('custom');d.style.transform=`translate(${x}px,${y}px)`;r.classList.toggle('on',!!e.target.closest('a,.thumb'))});
+addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;document.documentElement.classList.add('custom');d.style.transform=`translate(${x}px,${y}px)`;r.classList.toggle('on',!!e.target.closest('a,button,.thumb'))});
 (function f(){a+=(x-a)*.18;b+=(y-b)*.18;r.style.transform=`translate(${a}px,${b}px)`;requestAnimationFrame(f)})();}
 </script>
 <script>
@@ -417,6 +450,38 @@ function upd(){const r=board.getBoundingClientRect(),line=innerHeight*.62;
 board.style.setProperty('--fill',Math.max(0,Math.min(r.height,line-r.top))+'px');
 lis.forEach(li=>li.classList.toggle('lit',li.getBoundingClientRect().top+37<line))}
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
+</script>
+<script>
+(function(){
+const f=document.getElementById('msgform');if(!f)return;
+const st=document.getElementById('msgstatus'),btn=f.querySelector('button'),TO='olimayakg536@gmail.com';
+const say=(t,c)=>{st.textContent=t;st.className='status '+(c||'')};
+f.addEventListener('submit',async e=>{
+e.preventDefault();
+if(f.elements._honey.value)return;
+let bad=null;
+['name','email','message'].forEach(n=>{const el=f.elements[n],v=el.value.trim(),ok=v&&(n!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));el.classList.toggle('bad',!ok);if(!ok&&!bad)bad=el});
+if(bad){say('Please fill in your name, a valid email and a message.','err');bad.focus();return}
+btn.disabled=true;btn.textContent='Sending...';say('');
+try{
+const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+body:JSON.stringify({name:f.elements.name.value.trim(),email:f.elements.email.value.trim(),message:f.elements.message.value.trim(),_subject:'New message from your portfolio',_template:'table'})});
+const d=await r.json().catch(()=>({}));
+if(r.ok&&(d.success===true||d.success==='true')){f.reset();say('Thank you! Your message was sent. I will reply soon.','ok')}
+else throw new Error(d.message||'failed');
+}catch(err){say('Sorry, the message could not be sent. Please email me directly at '+TO+'.','err')}
+finally{btn.disabled=false;btn.textContent='Send message'}
+});
+})();
+</script>
+<script>
+(function(){
+const f=document.getElementById('msgform'),o=document.getElementById('openmsg'),c=document.getElementById('closemsg');if(!f||!o)return;
+function set(open){f.hidden=!open;o.setAttribute('aria-expanded',open);o.textContent=open?'Hide message box':'Send me a message';
+if(open){f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});setTimeout(()=>f.elements.name.focus({preventScroll:true}),350)}}
+o.onclick=()=>set(f.hidden);c.onclick=()=>{set(false);o.focus()};
+f.addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);o.focus()}});
 })();
 </script>
 </body></html>
