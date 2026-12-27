@@ -255,8 +255,11 @@ nav a[href="#journey"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3
 #world{position:fixed;inset:0;z-index:-1;pointer-events:none;--world:#c3a6ff;transition:--world 1.4s ease;
 background:radial-gradient(900px circle at 85% 0%,color-mix(in srgb,var(--world) 20%,transparent),transparent 65%),radial-gradient(800px circle at 0% 100%,color-mix(in srgb,var(--world) 14%,transparent),transparent 60%)}
 #warp{position:fixed;inset:0;width:100%;height:100%;z-index:28;pointer-events:none;display:none}
-#warplabel{position:fixed;left:50%;top:50%;translate:-50% -50%;z-index:29;pointer-events:none;opacity:0;white-space:nowrap;font:500 clamp(2rem,7vw,4rem) Newsreader,Georgia,serif;text-shadow:0 0 30px currentColor}
+#warplabel{position:fixed;left:50%;top:66%;translate:-50% -50%;z-index:29;pointer-events:none;opacity:0;white-space:nowrap;font:500 clamp(2rem,7vw,4rem) Newsreader,Georgia,serif;text-shadow:0 0 30px currentColor}
 section:focus,header:focus{outline:0}
+/* no sideways scroll on phones */
+html,body{overflow-x:clip}
+@media(max-width:700px){.js .rv:not(.in){translate:0 30px!important}}
 </style>
 </head>
 <body>
@@ -510,16 +513,26 @@ function warp(id,go){
 const col=W[id]?W[id][0]:'#c3a6ff';lab.textContent=W[id]?W[id][1]:'';lab.style.color=col;
 const dpr=Math.min(devicePixelRatio||1,1.5),w=innerWidth,h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;
 const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);cancelAnimationFrame(raf);
-const stars=Array.from({length:150},()=>({a:Math.random()*6.283,r:Math.random(),s:.5+Math.random()}));
-const D=950,t0=performance.now(),mx=Math.hypot(w,h)/2;let jumped=false;cv.style.display='block';
+const mx=Math.hypot(w,h)/2,R1=mx*1.2,cx=w/2,cy=h/2,pal=['#c3a6ff','#f0a6e6','#8fd0ff'];
+const P=Array.from({length:240},()=>({a:Math.random()*6.283,r:.12+Math.random()*.88,s:.6+Math.random()*.8,c:pal[Math.floor(Math.random()*3)]}));
+const pos=(pt,p)=>{const k=p<.5?Math.pow(1-p*2,1.6):Math.pow((p-.5)*2,.8)*1.15,a=pt.a+Math.sin(Math.PI*p)*7*pt.s,r=k*pt.r*mx;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]};
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const D=1150,t0=performance.now();let jumped=false;cv.style.display='block';
 (function f(now){
-const p=Math.min(1,(now-t0)/D),cover=p<.3?p/.3:p<.45?1:1-(p-.45)/.55,v=Math.sin(Math.PI*p);
-if(!jumped&&p>=.33){jumped=true;go()}
-g.clearRect(0,0,w,h);g.fillStyle='rgba(10,6,24,'+(.94*cover)+')';g.fillRect(0,0,w,h);
-g.strokeStyle=col;g.lineCap='round';
-stars.forEach(s=>{const base=(s.r*.3+p*p*s.s*1.1)*mx,len=8+v*s.s*mx*.35,c=Math.cos(s.a),n=Math.sin(s.a);
-g.globalAlpha=cover*(.25+.6*s.r);g.lineWidth=1+s.s;g.beginPath();g.moveTo(w/2+c*base,h/2+n*base);g.lineTo(w/2+c*(base+len),h/2+n*(base+len));g.stroke()});
-g.globalAlpha=1;lab.style.opacity=cover>.6?(cover-.6)/.4:0;lab.style.scale=.92+.08*cover;
+const p=Math.min(1,(now-t0)/D);
+if(!jumped&&p>=.46){jumped=true;go()}
+const rad=p<.4?ease(p/.4)*R1:p<.5?R1:(1-ease((p-.5)/.5))*R1;
+g.clearRect(0,0,w,h);
+if(rad>1){const gr=g.createRadialGradient(cx,cy,0,cx,cy,rad);gr.addColorStop(0,'rgba(8,5,20,.97)');gr.addColorStop(.82,'rgba(8,5,20,.97)');gr.addColorStop(1,'rgba(8,5,20,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);
+g.save();g.shadowColor='#c3a6ff';g.shadowBlur=26;g.strokeStyle='rgba(195,166,255,.55)';g.lineWidth=3;g.beginPath();g.arc(cx,cy,rad*.88,0,6.283);g.stroke();g.restore()}
+const fade=p>.85?(1-p)/.15:1;
+P.forEach(pt=>{const a=pos(pt,Math.max(0,p-.035)),b=pos(pt,p);g.globalAlpha=.9*fade;g.strokeStyle=pt.c;g.lineWidth=1.4*pt.s;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()});
+g.globalAlpha=1;
+const glow=Math.sin(Math.PI*p),R=20+glow*Math.min(w,h)*.34,cg=g.createRadialGradient(cx,cy,0,cx,cy,R);
+cg.addColorStop(0,'rgba(255,255,255,'+Math.min(1,glow*1.3)+')');cg.addColorStop(.3,'rgba(195,166,255,'+glow*.8+')');cg.addColorStop(1,'rgba(195,166,255,0)');
+g.fillStyle=cg;g.fillRect(0,0,w,h);
+if(p>.5){g.strokeStyle='rgba(240,166,230,'+(1-(p-.5)*2)*.8+')';g.lineWidth=6;g.beginPath();g.arc(cx,cy,(p-.5)*2*mx,0,6.283);g.stroke()}
+lab.style.opacity=Math.max(0,Math.min(1,1-Math.abs(p-.48)/.2));
 if(p<1)raf=requestAnimationFrame(f);else{cv.style.display='none';lab.style.opacity=0}
 })(t0);
 }
