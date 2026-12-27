@@ -469,8 +469,11 @@ const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Co
 body:JSON.stringify({name:f.elements.name.value.trim(),email:f.elements.email.value.trim(),message:f.elements.message.value.trim(),_subject:'New message from your portfolio',_template:'table'})});
 const d=await r.json().catch(()=>({}));
 if(r.ok&&(d.success===true||d.success==='true')){f.reset();say('Thank you! Your message was sent. I will reply soon.','ok')}
-else throw new Error(d.message||'failed');
-}catch(err){say('Sorry, the message could not be sent. Please email me directly at '+TO+'.','err')}
+else throw new Error(d.message||('Mail service replied '+r.status));
+}catch(err){
+let why=err.name==='TypeError'?'the browser could not reach the mail service':String(err.message||'unknown error').replace(/<[^>]*>/g,'').slice(0,160);
+if(location.protocol==='file:')why='open the live website link, not the downloaded file';
+say('Sorry, the message could not be sent ('+why+'). Please email me directly at '+TO+'.','err')}
 finally{btn.disabled=false;btn.textContent='Send message'}
 });
 })();
